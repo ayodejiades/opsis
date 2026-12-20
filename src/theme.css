@@ -24,6 +24,10 @@
   --night-muted: #b9c7d3;
   --night-line: #2c4a61;
   --shadow: rgb(8 26 40 / 0.14);
+  --glow: rgb(245 184 61 / 0.22);
+  --teal-glow: rgb(46 196 182 / 0.18);
+  --teal: #2ec4b6;
+  --night-deep: #04101a;
 }
 
 :root[data-contrast='true'] {
@@ -51,6 +55,10 @@
   --night-muted: #ffffff;
   --night-line: #ffffff;
   --shadow: transparent;
+  --glow: transparent;
+  --teal-glow: transparent;
+  --teal: #ffffff;
+  --night-deep: #000000;
 }
 
 @media (prefers-contrast: more) {

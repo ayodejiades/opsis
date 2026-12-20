@@ -221,3 +221,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .fsmall { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--night-line); font-size: 0.9rem; display: block; }
 .footer .wrap.fgrid { display: grid; }
 .footer .wrap.fsmall { display: block; }
+
+/* Elevated look */
+.hero { background: radial-gradient(800px 420px at 85% 10%, var(--glow), transparent 70%), radial-gradient(700px 500px at 0% 100%, var(--teal-glow), transparent 70%), linear-gradient(180deg, var(--night), var(--night-deep)); }
+.hero h1 { font-size: clamp(3.2rem, 12vw, 6.4rem); max-width: 8ch; line-height: 0.98; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--lamp); display: block; }
+.hero .lede { font-size: 1.25rem; max-width: 26em; color: var(--night-muted); }
+.route { color: var(--teal); }
+.tile { border-width: 0; box-shadow: 0 10px 30px var(--shadow); }
+.tile svg { background: var(--ok-tint); color: var(--ok); padding: 10px; width: 56px; height: 56px; border-radius: 14px; }
+.band-primary { background: linear-gradient(135deg, var(--primary), var(--night)); }
+.section.on-night { background: linear-gradient(180deg, var(--night-deep), var(--night)); }
+.modes span:nth-child(odd) { border-color: var(--teal); }
+.band-lamp { background: linear-gradient(90deg, var(--lamp), var(--lamp-hover)); }

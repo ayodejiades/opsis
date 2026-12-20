@@ -77,8 +77,8 @@ export function Landing() {
         <section className="on-night hero">
           <div className="wrap grid">
             <div>
-              <h1>Getting around Lagos should work for disabled riders too.</h1>
-              <p className="lede">Opsis tells you where you can get through, from real data. It says so when it has none. Voice and text, in English, Pidgin and Yorùbá.</p>
+              <h1>Lagos, <em>within reach.</em></h1>
+              <p className="lede">Know where a wheelchair can get through before you leave. English, Pidgin, Yorùbá. Voice or text.</p>
               <div className="cta">
                 <Link to="/app" className="btn btn-lamp">Ask Opsis</Link>
                 <button type="button" className="btn btn-quiet" onClick={() => void demo()}>Try the demo</button>
