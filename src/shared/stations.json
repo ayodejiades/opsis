@@ -1,0 +1,132 @@
+{
+  "snapshot": "2026-12-13",
+  "stations": [
+    {
+      "id": "ikorodu",
+      "name": "Ikorodu",
+      "position": [
+        6.6211824,
+        3.5019873
+      ],
+      "footbridgeM": 811,
+      "crossingM": 804
+    },
+    {
+      "id": "agric",
+      "name": "Agric",
+      "position": [
+        6.6253321,
+        3.4878266
+      ],
+      "footbridgeM": 67,
+      "crossingM": 650
+    },
+    {
+      "id": "irawo",
+      "name": "Irawo",
+      "position": [
+        6.6098363,
+        3.4220803
+      ],
+      "footbridgeM": 43,
+      "crossingM": 447
+    },
+    {
+      "id": "mile12",
+      "name": "Mile 12",
+      "position": [
+        6.6057316,
+        3.3998072
+      ],
+      "footbridgeM": 666,
+      "crossingM": 25
+    },
+    {
+      "id": "ketu",
+      "name": "Ketu",
+      "position": [
+        6.5983761,
+        3.3864292
+      ],
+      "footbridgeM": 24,
+      "crossingM": 1528
+    },
+    {
+      "id": "ojota",
+      "name": "Ojota",
+      "position": null,
+      "footbridgeM": null,
+      "crossingM": null
+    },
+    {
+      "id": "maryland",
+      "name": "Maryland",
+      "position": [
+        6.5750088,
+        3.36981
+      ],
+      "footbridgeM": 878,
+      "crossingM": 300
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "position": [
+        6.5589729,
+        3.3669627
+      ],
+      "footbridgeM": 76,
+      "crossingM": 1427
+    },
+    {
+      "id": "obanikoro",
+      "name": "Obanikoro",
+      "position": [
+        6.5465534,
+        3.367578
+      ],
+      "footbridgeM": 58,
+      "crossingM": 564
+    },
+    {
+      "id": "palmgrove",
+      "name": "Palmgrove",
+      "position": [
+        6.5417787,
+        3.3674144
+      ],
+      "footbridgeM": 47,
+      "crossingM": 33
+    },
+    {
+      "id": "fadeyi",
+      "name": "Fadeyi",
+      "position": [
+        6.5249219,
+        3.3676887
+      ],
+      "footbridgeM": 311,
+      "crossingM": 995
+    },
+    {
+      "id": "barracks",
+      "name": "Barracks",
+      "position": [
+        6.5059942,
+        3.3645844
+      ],
+      "footbridgeM": 83,
+      "crossingM": 435
+    },
+    {
+      "id": "tbs",
+      "name": "TBS",
+      "position": [
+        6.4457171,
+        3.4009949
+      ],
+      "footbridgeM": 659,
+      "crossingM": 75
+    }
+  ]
+}

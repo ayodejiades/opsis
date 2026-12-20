@@ -3,15 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SafeStep Lagos. Know your fare and your crossing before you travel</title>
-    <meta name="description" content="An accessible BRT trip guide for the Ikorodu Road corridor in Lagos, with published fares, footbridge distances and rider reports." />
-    <meta name="theme-color" content="#141713" />
-    <link rel="icon" href="/icon.svg" />
+    <title>Opsis: see your Lagos BRT trip before you take it</title>
+    <meta name="description" content="Opsis is a trip assistant for Lagos BRT riders in English, Nigerian Pidgin and Yoruba. It gives the listed fare and what is known about crossing the road, and says so when it does not know." />
+    <meta name="theme-color" content="#0b3350" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('opsis.settings') || '{}'), r = document.documentElement
+        r.dataset.size = String(s.textSize == null ? 1 : s.textSize)
+        r.dataset.contrast = String(s.contrast === true)
+        r.dataset.motion = s.reduceMotion ? 'reduce' : 'normal'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>SafeStep needs JavaScript.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript>Opsis needs JavaScript to run.</noscript>
+    <script type="module" src="/src/client/main.tsx"></script>
   </body>
 </html>
