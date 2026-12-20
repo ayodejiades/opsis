@@ -4,10 +4,10 @@ import { LANG_NAMES, type Lang, type Need } from '../shared/types'
 import { plan, type AskInput } from '../shared/answer'
 import type { Answer } from '../shared/types'
 
-export type AiEnv = { OPENROUTER_API_KEY?: string; DEMO_MODE?: string; MODELS?: string; YORUBA_MODEL?: string }
+export type AiEnv = { OPENROUTER_API_KEY?: string; DEMO_MODE?: string; MODELS?: string; YORUBA_MODEL?: string; MODEL_DEBUG?: string }
 
-// Free models first. The last entry is a cheap paid model, used only when the free ones are rate limited.
-export const DEFAULT_MODELS = ['google/gemma-4-31b-it:free', 'z-ai/glm-5.3:free', 'google/gemma-4-26b-a4b-it']
+// Free models first (z-ai/glm-5.3:free was dropped: it spends its token budget on reasoning and returns no text). The last entry is a cheap paid model, used only when the free ones are rate limited.
+export const DEFAULT_MODELS = ['google/gemma-4-31b-it:free', 'google/gemma-4-26b-a4b-it:free', 'google/gemma-4-26b-a4b-it']
 
 const YO_EXAMPLES = `Examples of good Yoruba answers (copy their style, with tone marks):
 1. Owó ọkọ̀ láti Ikorodu sí Maryland jẹ́ ₦570. Ní Maryland, afárá ẹlẹ́sẹ̀ tó súnmọ́ jù lórí àwòrán jìnnà tó 878 mítà.
@@ -42,7 +42,7 @@ function factLines(f: TripFacts): string {
     else out.push(`At ${n} the nearest mapped footbridge is ${s.footbridgeM} metres away in a straight line.`)
     if (s.crossingM !== null && s.crossingM <= 300) out.push(`A road crossing is mapped ${s.crossingM} metres from ${n}.`)
   }
-  out.push('[unknown.noRamp] Opsis does not know whether any footbridge has a ramp.')
+  out.push('Opsis does not know whether any footbridge has a ramp.')
   return out.join('\n')
 }
 
@@ -55,8 +55,8 @@ ${NEED_RULES[need]}
 Write the reply text only: no headings, no bullet marks, no quotes, no emoji.
 ${lang === 'yo' ? YO_EXAMPLES : ''}${lang === 'pcm' ? PCM_EXAMPLES : ''}
 
-FACTS
-${factLines(f)}`
+FACTS (for you to use, not to copy line by line. Write the reply once, in your own natural words, with no numbered list):
+${factLines(f).split('\n').map((l) => `- ${l}`).join('\n')}`
 }
 
 async function chat(env: AiEnv, body: Record<string, unknown>, ms: number): Promise<string | null> {
@@ -71,7 +71,10 @@ async function chat(env: AiEnv, body: Record<string, unknown>, ms: number): Prom
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://opsis.workers.dev', 'X-Title': 'Opsis' },
       body: JSON.stringify(body),
     })
-    if (!res.ok) return null
+    if (!res.ok) {
+      console.log(JSON.stringify({ event: 'model_http_error', status: res.status }))
+      return null
+    }
     const data = (await res.json()) as { choices?: { message?: { content?: string | null } }[] }
     return data.choices?.[0]?.message?.content?.trim() || null
   } catch {
@@ -107,6 +110,7 @@ export async function ask(env: AiEnv, input: AskInput): Promise<Outcome> {
   if (!reply) return { answer: p.base, rejected: 0 }
   const clean = reply.replace(/\*\*/g, '').replace(/^["“]|["”]$/g, '').trim()
   const verdict = verifyNumbers(clean, p.allowed)
+  if (env.MODEL_DEBUG === '1') console.log(JSON.stringify({ event: 'debug_reply', clean, verdict }))
   if (!verdict.ok || clean.length < 10 || !verifyComplete(clean, p.required, p.mustName)) return { answer: p.base, rejected: 1, rejectedReply: clean }
   return { answer: { ...p.base, text: p.emergencyLine ? `${p.emergencyLine}\n${clean}` : clean, via: 'model' }, rejected: 0 }
 }
