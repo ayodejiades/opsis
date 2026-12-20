@@ -91,11 +91,15 @@ export function Assistant() {
   }, [])
 
   useEffect(() => {
-    if (viaVoice.current && turn.tag !== 'thinking' && lastRef.current) {
-      lastRef.current.focus()
+    const last = messages[messages.length - 1]
+    if (last?.role !== 'bot' || !lastRef.current) return
+    // Show the start of the new answer. Move focus to it only when the rider used voice.
+    lastRef.current.scrollIntoView({ block: 'start', behavior: settings.reduceMotion ? 'auto' : 'smooth' })
+    if (viaVoice.current) {
+      lastRef.current.focus({ preventScroll: true })
       viaVoice.current = false
     }
-  }, [messages.length, turn.tag])
+  }, [messages, settings.reduceMotion])
 
   useEffect(() => {
     if (turn.tag === 'confirmingTranscript') confirmRef.current?.focus()
@@ -185,6 +189,11 @@ export function Assistant() {
     <div className="shell">
       <div className="wrap" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         {offline ? <p className="warnbar" role="status" style={{ marginTop: 12 }}>You are offline. Opsis can still answer fare and crossing questions from the data saved on this phone.</p> : null}
+        <div className="seg" role="group" aria-label="Language" style={{ marginTop: 14 }}>
+          {LANGS.map((l) => (
+            <button key={l} type="button" aria-pressed={settings.lang === l} onClick={() => setSettings({ lang: l })}>{LANG_NAMES[l]}</button>
+          ))}
+        </div>
         <div className="thread" role="log" aria-live="polite" aria-label="Conversation">
           {messages.length === 0 ? (
             <div className="starter">
@@ -217,12 +226,7 @@ export function Assistant() {
       </div>
       <div className="composer">
         <div className="wrap">
-          <div className="row">
-            <div className="seg" role="group" aria-label="Language" style={{ flex: 1, minWidth: 220 }}>
-              {LANGS.map((l) => (
-                <button key={l} type="button" aria-pressed={settings.lang === l} onClick={() => setSettings({ lang: l })}>{LANG_NAMES[l]}</button>
-              ))}
-            </div>
+          <div className="row" style={STATUS[turn.tag] ? undefined : { display: 'none' }}>
             {STATUS[turn.tag] ? <p className="status" role="status">{STATUS[turn.tag]}</p> : null}
           </div>
           {turn.tag === 'confirmingTranscript' ? (
@@ -253,7 +257,7 @@ export function Assistant() {
               The Yorùbá voice downloads once when you first tap Read aloud on a Yorùbá answer. <button type="button" className="btn btn-quiet btn-small" onClick={() => void loadYoruba()}>Download it now</button>
             </p>
           ) : null}
-          {auth.tag !== 'signedIn' ? <p className="hint" style={{ marginTop: 8 }}><Link to="/signup">Create an account</Link> to save trips and report problems.</p> : null}
+          {auth.tag !== 'signedIn' && messages.length === 0 ? <p className="hint" style={{ marginTop: 8 }}><Link to="/signup">Create an account</Link> to save trips and report problems.</p> : null}
         </div>
       </div>
     </div>

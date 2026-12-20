@@ -130,7 +130,7 @@ fieldset { border: 0; padding: 0; margin: 18px 0 0; min-width: 0; }
 /* Assistant */
 .shell { display: flex; flex-direction: column; min-height: calc(100dvh - 69px); }
 .thread { flex: 1; padding: 20px 0 16px; display: grid; gap: 14px; align-content: start; }
-.msg { display: grid; gap: 8px; }
+.msg { display: grid; gap: 8px; scroll-margin-top: 84px; }
 .msg.you { justify-items: end; }
 .msg .bubble { font-size: 1.1rem; line-height: 1.5; }
 .msg .bubble[lang='yo'] { line-height: 1.7; }

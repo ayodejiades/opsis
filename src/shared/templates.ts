@@ -56,7 +56,7 @@ const en: Strings = {
 const pcm: Strings = {
   fare: (a, b, n) => `Fare from ${a} to ${b} na ₦${n}.`,
   noFare: (a, b) => `LAMATA never publish fare for ${a} to ${b}, so I no know am. Ask for the station.`,
-  wage: (p) => `If you dey go and come every work day for one month, e na ${p} percent of minimum wage.`,
+  wage: (p) => `If you dey go and come every work day for one month, na ${p} percent of the minimum wage.`,
   near: (s, m) => `For ${s}, dem map one footbridge about ${m} metres from there.`,
   far: (s, m) => `Take care for ${s}. The nearest footbridge wey dem map dey about ${m} metres away.`,
   noMap: (s) => `${s} no get mapped stop for my data, so I no fit tell you how to cross road there.`,
@@ -127,17 +127,18 @@ export function renderTrip(lang: Lang, need: Need, f: TripFacts): string {
     if (f.wagePercent !== null && need !== 'low_literacy') money.push(t.wage(f.wagePercent))
   }
   const noRamp = need === 'wheelchair' || need === 'none' ? [t.noRamp] : []
+  const group = (...lines: string[]) => lines.filter(Boolean).join(' ')
   switch (need) {
     case 'wheelchair':
-      return [...crossing, t.noRamp, ...money, t.wheelchair].join(' ')
+      return [group(...crossing), t.noRamp, group(...money), t.wheelchair].join('\n')
     case 'blind_low_vision':
       return [...money.slice(0, 1), ...crossing, t.blind].join('\n')
     case 'deaf_hoh':
-      return [...money, ...crossing, ...noRamp, t.deaf, t.straight].join(' ')
+      return [group(...money), group(...crossing, ...noRamp), t.deaf, t.straight].join('\n')
     case 'low_literacy':
       return [...money, ...crossing.slice(0, 2)].join('\n')
     case 'none':
-      return [...money, ...crossing, ...noRamp, t.straight].join(' ')
+      return [group(...money), group(...crossing), group(...noRamp, t.straight)].filter(Boolean).join('\n')
     default: {
       const x: never = need
       return x
