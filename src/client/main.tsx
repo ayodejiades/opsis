@@ -7,7 +7,7 @@ import { Landing, Footer, Header } from './Landing'
 import { BoardPage, NotFound, Privacy, Report, Settings, Trips } from './Pages'
 import { parseRoute, usePath, type Route } from './router'
 import { Provider, useApp } from './store'
-import { Icon, Link, Logo } from './ui'
+import { Icon, Link, Wordmark } from './ui'
 
 const TITLES: Record<Route['name'], string> = {
   home: 'Opsis: see your Lagos BRT trip before you take it',
@@ -34,7 +34,7 @@ function Shell({ route, children }: { route: Route; children: React.ReactNode })
     <div className="has-tabbar">
       <header className="top">
         <div className="wrap">
-          <Link to="/" className="logo" aria-label="Opsis, home"><Logo /> Opsis</Link>
+          <Link to="/" className="logo" aria-label="Opsis, home"><Wordmark /></Link>
           <nav className="nav" aria-label="Main">
             {items.map((i) => <Link key={i.to} to={i.to} aria-current={route.name === i.name ? 'page' : undefined}>{i.label}</Link>)}
           </nav>

@@ -4,7 +4,7 @@ import { emptyReport, reportTransition } from './machines'
 import { Footer, Header } from './Landing'
 import { navigate } from './router'
 import { useApp } from './store'
-import { Chips, Link, Logo } from './ui'
+import { Chips, Link } from './ui'
 import { answerWithTemplates } from '../shared/answer'
 import { stations, station } from '../shared/transit'
 import { LANG_NAMES, LANGS, NEEDS, REPORT_KINDS, REPORT_LABELS, type Need, type ReportKind } from '../shared/types'
@@ -274,7 +274,6 @@ export function NotFound() {
     <>
       <Header />
       <main id="main" className="page"><div className="narrow card empty">
-        <div style={{ display: 'grid', placeItems: 'center', marginBottom: 12 }}><Logo size={56} /></div>
         <h1>This page is not on the map</h1>
         <p className="muted" style={{ margin: '8px 0 18px' }}>The link may be old or mistyped.</p>
         <Link to="/" className="btn btn-primary">Go to the start</Link>

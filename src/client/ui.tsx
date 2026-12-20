@@ -2,14 +2,8 @@ import type { ReactNode } from 'react'
 import { navigate } from './router'
 import type { Chip } from '../shared/types'
 
-export function Logo({ size = 36 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="16" fill="currentColor" />
-      <path d="M8 32c7-12 15-18 24-18s17 6 24 18c-7 12-15 18-24 18S15 44 8 32Z" fill="none" stroke="var(--canvas)" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M32 24v4M32 32v4M32 40v4" stroke="var(--lamp)" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  )
+export function Wordmark() {
+  return <span className="wordmark">Opsis</span>
 }
 
 export function Link({ to, children, className, ...rest }: { to: string; children: ReactNode; className?: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {

@@ -46,11 +46,11 @@ const en: Strings = {
   askBoth: 'Where are you travelling from, and where to?',
   askMissing: (a) => `I have ${a}. Where are you going to?`,
   same: 'Your start and end are the same station.',
-  help: 'Tell me two stations on the Ikorodu to Lagos Island line, for example Ikorodu to Maryland. I will give you the listed fare and what is known about crossing the road at each end.',
+  help: 'Tell me two stations on the Ikorodu to Lagos Island line, for example Ikorodu to Maryland. I will tell you what is known about crossing the road at each end, and the listed fare.',
   refuse: 'Opsis cannot change a fare or its rules. Fares come from the LAMATA list. Tell me two stations and I will give you the listed fare.',
   out: 'Opsis only answers questions about BRT fares and road crossings on the Ikorodu line. Tell me two stations and I will help.',
   hello: 'Hello. Tell me where you are going, for example Ikorodu to Maryland.',
-  stationOnly: (s) => `Tell me where you are going from ${s}, and I will give you the fare.`,
+  stationOnly: (s) => `Where are you going from ${s}?`,
 }
 
 const pcm: Strings = {
@@ -76,7 +76,7 @@ const pcm: Strings = {
   refuse: 'I no fit change fare or my rules. Fare dey come from LAMATA list. Tell me two stations make I give you the fare wey dem list.',
   out: 'I only dey answer question about BRT fare and how to cross road for Ikorodu line. Tell me two stations make I help you.',
   hello: 'How far. Tell me where you dey go, like Ikorodu to Maryland.',
-  stationOnly: (s) => `Tell me where you dey go from ${s}, make I give you the fare.`,
+  stationOnly: (s) => `Where you dey go from ${s}?`,
 }
 
 const yo: Strings = {
@@ -102,7 +102,7 @@ const yo: Strings = {
   refuse: 'Opsis kò lè yí owó ọkọ̀ padà tàbí òfin rẹ̀. Owó ọkọ̀ wá láti inú àkójọ LAMATA. Sọ ibùdókọ̀ méjì fún mi, n óò sì fún ọ ní owó tí a kọ sílẹ̀.',
   out: 'Opsis ń dáhùn ìbéèrè nípa owó ọkọ̀ BRT àti kíkọjá òpópónà lórí ọ̀nà Ikorodu nìkan. Sọ ibùdókọ̀ méjì fún mi.',
   hello: 'Ẹ n lẹ́. Sọ ibi tí o ń lọ fún mi, bíi Ikorodu sí Maryland.',
-  stationOnly: (s) => `Sọ ibi tí o ń lọ láti ${s}, n óò sì fún ọ ní owó ọkọ̀.`,
+  stationOnly: (s) => `Níbo ni o ń lọ láti ${s}?`,
 }
 
 export const STRINGS: Record<Lang, Strings> = { en, pcm, yo }
@@ -138,7 +138,7 @@ export function renderTrip(lang: Lang, need: Need, f: TripFacts): string {
     case 'low_literacy':
       return [...money, ...crossing.slice(0, 2)].join('\n')
     case 'none':
-      return [group(...money), group(...crossing), group(...noRamp, t.straight)].filter(Boolean).join('\n')
+      return [group(...crossing), group(...noRamp, t.straight), group(...money)].filter(Boolean).join('\n')
     default: {
       const x: never = need
       return x

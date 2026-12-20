@@ -14,7 +14,7 @@ for (const w of widths) {
   for (const r of routes) {
     await page.goto(base + r, { waitUntil: 'networkidle' })
     if (r === '/app') {
-      await page.getByRole('button', { name: 'Wetin be fare from Mile 12 to Ojota?' }).click()
+      await page.getByRole('button', { name: 'I dey use wheelchair. Mile 12 to Ojota' }).click()
       await page.waitForSelector('.bubble.bot')
     }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)

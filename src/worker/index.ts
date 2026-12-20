@@ -179,8 +179,8 @@ app.delete('/api/account', async (c) => {
 
 app.post('/api/ask', async (c) => {
   const id = c.get('userId')
-  if (await limited(c, id ? `ask-user:${id}` : `ask-ip:${ip(c)}`, id ? 20 : 12, 600)) return bad(c, 'You have asked a lot of questions. Wait a few minutes and try again.', 429)
-  if (id && (await limited(c, `ask-ip:${ip(c)}`, 60, 600))) return bad(c, 'Too many questions from this network. Wait a few minutes and try again.', 429)
+  if (await limited(c, id ? `ask-user:${id}` : `ask-ip:${ip(c)}`, id ? 30 : 20, 600)) return bad(c, 'You have asked a lot of questions. Wait a few minutes and try again.', 429)
+  if (id && (await limited(c, `ask-ip:${ip(c)}`, 80, 600))) return bad(c, 'Too many questions from this network. Wait a few minutes and try again.', 429)
   const b = (await c.req.json().catch(() => null)) as Record<string, unknown> | null
   const text = String(b?.text ?? '').trim()
   if (!text) return bad(c, 'Type or say where you are going.')

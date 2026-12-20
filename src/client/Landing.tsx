@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { answerWithTemplates } from '../shared/answer'
 import { LANG_NAMES, LANGS, type Lang } from '../shared/types'
-import { Chips, Link, Logo } from './ui'
+import { Chips, Link, Wordmark } from './ui'
 import { api } from './api'
 import { navigate } from './router'
 import { useApp } from './store'
 
 const EXAMPLES: Record<Lang, string> = {
-  en: 'What is the fare from Ikorodu to Maryland?',
-  pcm: 'Wetin be fare from Mile 12 to Ojota?',
-  yo: 'Owó ọkọ̀ láti Ikorodu sí Maryland?',
+  en: 'I use a wheelchair. Ikorodu to Maryland',
+  pcm: 'I dey use wheelchair. Mile 12 to Ojota',
+  yo: 'Ṣé mo lè kọjá òpópónà ní Maryland?',
 }
 
 export function Header({ onNight = false }: { onNight?: boolean }) {
@@ -18,7 +18,7 @@ export function Header({ onNight = false }: { onNight?: boolean }) {
     <header className={`top${onNight ? '' : ''}`}>
       <div className="wrap">
         <Link to="/" className="logo" aria-label="Opsis, home">
-          <Logo /> Opsis
+          <Wordmark />
         </Link>
         <div className="actions">
           {auth.tag === 'signedIn' ? (
@@ -39,11 +39,11 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <p className="muted">Station data from an earlier corridor project by Team Discreet. Map data from OpenStreetMap contributors. Fares from the LAMATA list.</p>
+        <p className="muted">Map data from OpenStreetMap contributors. Fares from the LAMATA list.</p>
         <nav aria-label="Footer" className="row2">
           <Link to="/privacy">Privacy</Link>
           <Link to="/stations/maryland">Rider reports</Link>
-          <a href="https://github.com/ayodejiades/opsis">Code on GitHub</a>
+          <a href="https://github.com/ayodejiades/opsis">Code</a>
         </nav>
       </div>
     </footer>
@@ -53,7 +53,7 @@ export function Footer() {
 export function Landing() {
   const [lang, setLang] = useState<Lang>('en')
   const { adopt } = useApp()
-  const a = answerWithTemplates({ text: EXAMPLES[lang], lang, need: 'none' })
+  const a = answerWithTemplates({ text: EXAMPLES[lang], lang, need: 'wheelchair' })
   const demo = async () => {
     const r = await api<{ user: { name: string; demo: boolean }; settings: never }>('/api/auth/demo', 'POST')
     if (r.ok) adopt(r.data as never)
@@ -66,14 +66,12 @@ export function Landing() {
         <section className="on-night hero">
           <div className="wrap grid">
             <div>
-              <p className="eyebrow muted">Lagos BRT trip assistant</p>
-              <h1>See your trip before you take it.</h1>
-              <p className="lede">Ask Opsis in English, Pidgin or Yorùbá, by typing or by voice. It tells you the fare, what the fare costs against the minimum wage, and whether each end of your trip has a safe way across the road.</p>
+              <h1>Know where you can get through before you leave.</h1>
+              <p className="lede">Opsis helps riders with disabilities plan Lagos BRT trips. Ask by voice or text, in English, Pidgin or Yorùbá.</p>
               <div className="cta">
-                <Link to="/app" className="btn btn-lamp">Ask Opsis now</Link>
-                <button type="button" className="btn btn-quiet" onClick={() => void demo()}>Try the demo account</button>
+                <Link to="/app" className="btn btn-lamp">Ask Opsis</Link>
+                <button type="button" className="btn btn-quiet" onClick={() => void demo()}>Try the demo</button>
               </div>
-              <p className="trynote muted">No account needed. Built first for wheelchair users, blind and low-vision riders, deaf and hard-of-hearing riders, and people who cannot read well.</p>
             </div>
             <div className="example" aria-label="Example question and answer">
               <div className="seg" role="group" aria-label="Example language">
@@ -84,9 +82,9 @@ export function Landing() {
               <div className="stack" style={{ marginTop: 16 }}>
                 <div className="bubble you" lang={lang === 'pcm' ? 'en' : lang}>{EXAMPLES[lang]}</div>
                 <div className="bubble bot" lang={lang === 'pcm' ? 'en' : lang}>
-                  <p className="lines">{a.text}</p>
+                  {a.text.split('\n').slice(0, 2).map((line, k) => <p key={k}>{line}</p>)}
                 </div>
-                <Chips chips={a.chips} />
+                <Chips chips={a.chips.slice(0, 4)} />
               </div>
             </div>
           </div>
@@ -95,43 +93,37 @@ export function Landing() {
         <section className="section">
           <div className="wrap two">
             <div>
-              <p className="eyebrow muted">The one rule</p>
-              <h2>Opsis never invents a fact.</h2>
-              <p className="lede" style={{ marginTop: 16, fontSize: '1.15rem' }}>Every fare, distance and station fact in an answer comes from a list or a map, and the answer says where. When the data has a gap, Opsis tells you so in your own language. It does not fill the gap with a guess.</p>
+              <h2>When Opsis does not know, it says so.</h2>
+              <p className="lede2">Footbridge and crossing distances come from the map. Ramps and lifts come from rider reports. Nothing is guessed.</p>
             </div>
             <div className="card stack" aria-label="Example of a gap">
-              <p className="eyebrow muted">Ask about Ojota</p>
               <div className="bubble bot" lang="en">
-                <p>{answerWithTemplates({ text: 'Ojota to Maryland', lang: 'en', need: 'none' }).text.split('. ').slice(0, 2).join('. ')}.</p>
+                <p>Ojota has no mapped stop in Opsis's data, so Opsis cannot tell you how to cross the road there.</p>
               </div>
-              <p><span className="tag-unknown">Not mapped</span> Ojota has no stop in the map snapshot, so Opsis says so.</p>
-              <p className="muted">Fares: LAMATA list, 2 March 2026. Distances: OpenStreetMap, 13 December 2026, in a straight line.</p>
+              <p><span className="tag-unknown">Not mapped</span></p>
             </div>
           </div>
         </section>
 
         <section className="section" style={{ background: 'var(--sunk)' }}>
           <div className="wrap">
-            <h2>Built first for riders who are left out.</h2>
-            <div className="cards">
-              <div className="card"><h3>Wheelchair users</h3><p>Crossing information comes first. Opsis says plainly that it has no ramp data, so you do not plan around a ramp that may not exist.</p></div>
-              <div className="card"><h3>Blind and low-vision riders</h3><p>Answers are read aloud, in short sentences with no references to what things look like. Voice input and large text are built in.</p></div>
-              <div className="card"><h3>Deaf and hard-of-hearing riders</h3><p>Every spoken answer is also on the screen, and you can show it to the conductor.</p></div>
-              <div className="card"><h3>People who cannot read well</h3><p>Very short sentences, a big microphone button and answers read aloud in Pidgin or Yorùbá.</p></div>
-            </div>
+            <h2>Built for riders who are left out.</h2>
+            <ul className="cards">
+              <li className="card"><h3>Wheelchair users</h3><p>Crossings first. Clear about ramps it does not know.</p></li>
+              <li className="card"><h3>Blind and low-vision riders</h3><p>Short answers, read aloud.</p></li>
+              <li className="card"><h3>Deaf and hard-of-hearing riders</h3><p>Everything on screen, to show the conductor.</p></li>
+              <li className="card"><h3>Riders who find reading hard</h3><p>Very short sentences, voice in and out.</p></li>
+            </ul>
           </div>
         </section>
 
         <section className="section">
           <div className="wrap two">
             <div>
-              <h2>Tell riders where the road is unsafe.</h2>
-              <p className="lede" style={{ marginTop: 16, fontSize: '1.15rem' }}>Signed-in riders can report a missing ramp, a broken lift or an unsafe crossing. Each station has a public board with counts for the last 30 days, marked as reported by riders and not verified.</p>
+              <h2>Riders map the problems.</h2>
+              <p className="lede2">Report a missing ramp or a broken lift. Each station has a public board.</p>
             </div>
-            <div className="stack">
-              <Link to="/stations/maryland" className="btn btn-quiet">See the Maryland board</Link>
-              <p className="muted">Opsis means sight. It helps you see your trip before you take it.</p>
-            </div>
+            <div><Link to="/stations/maryland" className="btn btn-quiet">See a station board</Link></div>
           </div>
         </section>
       </main>

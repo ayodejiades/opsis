@@ -74,16 +74,17 @@ export function allowedNumbers(t: TripFacts): Set<number> {
 }
 
 export function chipsFor(t: TripFacts): Chip[] {
-  const chips: Chip[] = []
-  if (t.fare !== null) chips.push({ id: 'fact.fare', label: `Fare ₦${t.fare}`, source: SRC_FARE })
-  if (t.wagePercent !== null) chips.push({ id: 'fact.wageShare', label: `${t.wagePercent}% of minimum wage`, source: SRC_WAGE })
+  const access: Chip[] = []
+  const money: Chip[] = []
   for (const f of t.facts) {
-    if (f.kind === 'footbridge') chips.push({ id: f.id, label: `${station(f.stationId)?.name}: footbridge ${f.metres} m`, source: SRC_MAP })
-    if (f.kind === 'crossing') chips.push({ id: f.id, label: `${station(f.stationId)?.name}: crossing ${f.metres} m`, source: SRC_MAP })
+    if (f.kind === 'footbridge') access.push({ id: f.id, label: `${station(f.stationId)?.name}: footbridge ${f.metres} m`, source: SRC_MAP })
+    if (f.kind === 'crossing') access.push({ id: f.id, label: `${station(f.stationId)?.name}: crossing ${f.metres} m`, source: SRC_MAP })
   }
   for (const u of t.unknowns) {
-    if (u.kind === 'noMap') chips.push({ id: u.id, label: `${station(u.stationId)?.name}: not mapped`, source: 'No stop in the map snapshot, so Opsis does not know' })
-    if (u.kind === 'noFare') chips.push({ id: u.id, label: 'No listed fare', source: 'LAMATA has not published this pair' })
+    if (u.kind === 'noMap') access.push({ id: u.id, label: `${station(u.stationId)?.name}: not mapped`, source: 'No stop in the map snapshot, so Opsis does not know' })
+    if (u.kind === 'noFare') money.push({ id: u.id, label: 'No listed fare', source: 'LAMATA has not published this pair' })
   }
-  return chips
+  if (t.fare !== null) money.push({ id: 'fact.fare', label: `Fare ₦${t.fare}`, source: SRC_FARE })
+  if (t.wagePercent !== null) money.push({ id: 'fact.wageShare', label: `${t.wagePercent}% of minimum wage`, source: SRC_WAGE })
+  return [...access, ...money]
 }

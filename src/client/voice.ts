@@ -71,6 +71,7 @@ export function loadYoruba(): Promise<boolean> {
     try {
       const mod = (await import(/* @vite-ignore */ TRANSFORMERS)) as Transformers
       pipe = await mod.pipeline('text-to-speech', 'Xenova/mms-tts-yor', {
+        dtype: 'q8',
         progress_callback: (p: { status?: string; progress?: number }) => {
           if (p.status === 'progress' && typeof p.progress === 'number') send({ tag: 'progress', progress: p.progress / 100 })
         },
@@ -92,31 +93,43 @@ const forModel = (t: string) => t.normalize('NFD').replace(/[\u0300\u0301\u0304]
 
 async function speakYoruba(text: string, rate: number): Promise<boolean> {
   if (!(await loadYoruba()) || !pipe) return false
-  const out = await pipe(forModel(text.replace(/\n/g, '. ')))
+  const make = pipe
+  // Speak sentence by sentence so the first audio starts early and the next one is made while it plays.
+  const parts = text.split(/\n|(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => x.length > 1)
   const ctx = new AudioContext()
-  const buf = ctx.createBuffer(1, out.audio.length, out.sampling_rate)
-  buf.copyToChannel(out.audio as Float32Array<ArrayBuffer>, 0)
-  const src = ctx.createBufferSource()
-  src.buffer = buf
-  src.playbackRate.value = rate
-  src.connect(ctx.destination)
-  await new Promise<void>((resolve) => {
-    stopYoruba = () => {
-      src.onended = null
-      try {
-        src.stop()
-      } catch {
-        /* already stopped */
-      }
-      void ctx.close()
-      resolve()
+  let stopped = false
+  let current: AudioBufferSourceNode | null = null
+  stopYoruba = () => {
+    stopped = true
+    try {
+      current?.stop()
+    } catch {
+      /* already stopped */
     }
-    src.onended = () => {
-      void ctx.close()
-      resolve()
-    }
-    src.start()
-  })
+    void ctx.close()
+  }
+  const synth = async (t: string) => {
+    const out = await make(forModel(t))
+    const buf = ctx.createBuffer(1, out.audio.length, out.sampling_rate)
+    buf.copyToChannel(out.audio as Float32Array<ArrayBuffer>, 0)
+    return buf
+  }
+  let next = parts.length ? synth(parts[0]!) : null
+  for (let i = 0; i < parts.length && !stopped; i++) {
+    const buf = await next!
+    next = i + 1 < parts.length ? synth(parts[i + 1]!) : null
+    if (stopped) break
+    await new Promise<void>((resolve) => {
+      const src = ctx.createBufferSource()
+      src.buffer = buf
+      src.playbackRate.value = rate
+      src.connect(ctx.destination)
+      src.onended = () => resolve()
+      current = src
+      src.start()
+    })
+  }
+  if (!stopped) void ctx.close()
   return true
 }
 
