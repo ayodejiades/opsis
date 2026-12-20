@@ -10,6 +10,7 @@ type Strings = {
   noMap: (s: string) => string
   crossing: (s: string, m: number) => string
   noRamp: string
+  report: (s: string, kind: 'no_ramp' | 'broken_lift' | 'unsafe_crossing', n: number) => string
   straight: string
   wheelchair: string
   blind: string
@@ -36,6 +37,7 @@ const en: Strings = {
   noMap: (s) => `${s} has no mapped stop in Opsis's data, so Opsis cannot tell you how to cross the road there.`,
   crossing: (s, m) => `A road crossing is mapped about ${m} metres from ${s}.`,
   noRamp: 'Opsis does not know if any footbridge here has a ramp.',
+  report: (s, k, n) => `Riders reported ${({ no_ramp: 'a missing or blocked ramp', broken_lift: 'a broken lift', unsafe_crossing: 'an unsafe crossing' })[k]} at ${s} ${n} ${n === 1 ? 'time' : 'times'} in the last 30 days. This is not verified.`,
   straight: 'Distances are in a straight line, not along a walking route.',
   wheelchair: 'Ask the conductor for boarding help before the bus arrives.',
   blind: 'Tell the conductor where you will get down and ask them to call your stop.',
@@ -62,6 +64,7 @@ const pcm: Strings = {
   noMap: (s) => `${s} no get mapped stop for my data, so I no fit tell you how to cross road there.`,
   crossing: (s, m) => `Dem map one place to cross road about ${m} metres from ${s}.`,
   noRamp: 'I no know if any footbridge here get ramp.',
+  report: (s, k, n) => `Riders talk say ${({ no_ramp: 'ramp no dey or dem block am', broken_lift: 'lift spoil', unsafe_crossing: 'the crossing no safe' })[k]} for ${s}, ${n} ${n === 1 ? 'time' : 'times'} for the last 30 days. Dem never confirm am.`,
   straight: 'The distance na straight line, no be the road wey you go waka.',
   wheelchair: 'Tell the conductor make e help you enter bus before bus reach.',
   blind: 'Tell the conductor where you go come down, make e call your stop.',
@@ -88,6 +91,7 @@ const yo: Strings = {
   noMap: (s) => `Kò sí ibùdókọ̀ ${s} nínú dátà mi, nítorí náà mi ò lè sọ bí a ṣe ń kọjá òpópónà níbẹ̀.`,
   crossing: (s, m) => `Ibi ìkọjá òpópónà kan wà tó tó ${m} mítà sí ${s} lórí àwòrán.`,
   noRamp: 'Mi ò mọ̀ bóyá afárá ẹlẹ́sẹ̀ kankan níbí ní ojú ọ̀nà tó rọ̀.',
+  report: (s, k, n) => `Àwọn arìnrìn-àjò ròyìn pé ${({ no_ramp: 'ojú ọ̀nà tó rọ̀ kò sí tàbí wọ́n dí i', broken_lift: 'ẹ̀rọ àgbéga bàjẹ́', unsafe_crossing: 'ibi ìkọjá kò léwu kí a kọjá' })[k]} ní ${s}, ìgbà ${n} nínú ọgbọ̀n ọjọ́ tó kọjá. A kò tíì jẹ́rìí rẹ̀.`,
   straight: 'Ìjìnnà náà jẹ́ ní ìlà títọ́, kì í ṣe ọ̀nà tí wàá rìn.',
   wheelchair: 'Bẹ́ alájọgbé ọkọ̀ pé kó ràn ọ́ lọ́wọ́ láti wọkọ̀ kí ọkọ̀ tó dé.',
   blind: 'Sọ fún alájọgbé ọkọ̀ ibi tí wàá sọ̀kalẹ̀, kí ó sì pe ibùdókọ̀ rẹ.',
@@ -115,11 +119,15 @@ function crossingLines(t: Strings, s: StationFacts): string[] {
   return lines
 }
 
+function reportLines(t: Strings, s: StationFacts, f: TripFacts): string[] {
+  return f.facts.flatMap((x) => (x.kind === 'report' && x.stationId === s.station.id ? [t.report(s.station.name, x.report, x.count)] : []))
+}
+
 /** The deterministic answer. Used when no model is available, when the model is slow, or when its reply fails verification. */
 export function renderTrip(lang: Lang, need: Need, f: TripFacts): string {
   const t = STRINGS[lang]
   const a = f.from.station.name
-  const crossing = [...crossingLines(t, f.from), ...(f.to ? crossingLines(t, f.to) : [])]
+  const crossing = [...crossingLines(t, f.from), ...reportLines(t, f.from, f), ...(f.to ? [...crossingLines(t, f.to), ...reportLines(t, f.to, f)] : [])]
   const money: string[] = []
   if (f.to) {
     const b = f.to.station.name

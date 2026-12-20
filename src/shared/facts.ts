@@ -1,5 +1,10 @@
 import { access, fare, FAR_METRES, MINIMUM_WAGE, station, wageShare, type Access, type Station } from './transit'
-import type { Chip } from './types'
+import type { Chip, ReportKind } from './types'
+
+/** Rider reports in the last 30 days, by station and kind. Reported by riders, not verified. */
+export type ReportCounts = Record<string, Partial<Record<ReportKind, number>>>
+export const ACCESS_REPORTS = ['no_ramp', 'broken_lift', 'unsafe_crossing'] as const
+export const SRC_REPORTS = 'Rider reports, last 30 days, not verified'
 
 export const SRC_FARE = 'LAMATA fare list, 2 Mar 2026'
 export const SRC_MAP = 'OpenStreetMap, 13 Dec 2026, straight-line distance'
@@ -10,6 +15,7 @@ export type Fact =
   | { id: string; kind: 'wageShare'; percent: number; naira: number }
   | { id: string; kind: 'footbridge'; stationId: string; metres: number; access: Access }
   | { id: string; kind: 'crossing'; stationId: string; metres: number }
+  | { id: string; kind: 'report'; stationId: string; report: (typeof ACCESS_REPORTS)[number]; count: number }
 
 export type Unknown =
   | { id: string; kind: 'noFare' }
@@ -31,7 +37,7 @@ export type TripFacts = {
 const stationFacts = (s: Station): StationFacts => ({ station: s, access: access(s), footbridgeM: s.footbridgeM, crossingM: s.crossingM })
 
 /** The only numbers a reply may contain. Built here, from data, never by a model. */
-export function computeFacts(fromId: string, toId: string | null): TripFacts | null {
+export function computeFacts(fromId: string, toId: string | null, reports: ReportCounts = {}): TripFacts | null {
   const a = station(fromId)
   const b = toId ? station(toId) : undefined
   if (!a) return null
@@ -42,6 +48,10 @@ export function computeFacts(fromId: string, toId: string | null): TripFacts | n
     if (s.footbridgeM === null) unknowns.push({ id: `unknown.noMap.${s.id}`, kind: 'noMap', stationId: s.id })
     else facts.push({ id: `fact.footbridge.${s.id}`, kind: 'footbridge', stationId: s.id, metres: s.footbridgeM, access: access(s) })
     if (s.crossingM !== null && s.crossingM <= FAR_METRES) facts.push({ id: `fact.crossing.${s.id}`, kind: 'crossing', stationId: s.id, metres: s.crossingM })
+    for (const r of ACCESS_REPORTS) {
+      const count = reports[s.id]?.[r] ?? 0
+      if (count > 0) facts.push({ id: `fact.report.${s.id}.${r}`, kind: 'report', stationId: s.id, report: r, count })
+    }
   }
   let price: number | null = null
   let share: number | null = null
@@ -60,10 +70,11 @@ export function computeFacts(fromId: string, toId: string | null): TripFacts | n
 
 /** Every number that may appear in an answer, including digits that belong to a station name ("Mile 12"). */
 export function allowedNumbers(t: TripFacts): Set<number> {
-  const out = new Set<number>([112, 767])
+  const out = new Set<number>([112, 767, 30])
   for (const f of t.facts) {
     if (f.kind === 'fare') out.add(f.naira)
     else if (f.kind === 'wageShare') out.add(f.percent)
+    else if (f.kind === 'report') out.add(f.count)
     else out.add(f.metres)
   }
   for (const s of [t.from, t.to]) {
@@ -78,6 +89,7 @@ export function chipsFor(t: TripFacts): Chip[] {
   const money: Chip[] = []
   for (const f of t.facts) {
     if (f.kind === 'footbridge') access.push({ id: f.id, label: `${station(f.stationId)?.name}: footbridge ${f.metres} m`, source: SRC_MAP })
+    if (f.kind === 'report') access.push({ id: f.id, label: `${station(f.stationId)?.name}: ${f.report.replace('_', ' ')} reported ${f.count}x`, source: SRC_REPORTS })
     if (f.kind === 'crossing') access.push({ id: f.id, label: `${station(f.stationId)?.name}: crossing ${f.metres} m`, source: SRC_MAP })
   }
   for (const u of t.unknowns) {

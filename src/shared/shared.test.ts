@@ -136,3 +136,15 @@ describe('completeness', () => {
     expect(verifyComplete('Fare ₦570. Ojota is not mapped.', [570], ['Ojota'])).toBe(true)
   })
 })
+
+describe('rider reports', () => {
+  it('adds report counts to the facts and the answer, and allows their numbers', () => {
+    const reports = { maryland: { no_ramp: 3 } }
+    const a = answerWithTemplates({ text: 'Ikorodu to Maryland', lang: 'en', need: 'wheelchair', reports })
+    expect(a.text).toContain('a missing or blocked ramp at Maryland 3 times')
+    expect(a.chips.some((c) => c.source.includes('not verified'))).toBe(true)
+    const f = computeFacts('ikorodu', 'maryland', reports)!
+    expect(allowedNumbers(f).has(3)).toBe(true)
+    for (const lang of ['en', 'pcm', 'yo'] as const) expect(verifyNumbers(renderTrip(lang, 'wheelchair', f), allowedNumbers(f)).ok).toBe(true)
+  })
+})

@@ -41,6 +41,7 @@ function factLines(f: TripFacts): string {
     if (s.footbridgeM === null) out.push(`${n} has no mapped stop in the data. Opsis does not know about crossing the road there.`)
     else out.push(`At ${n} the nearest mapped footbridge is ${s.footbridgeM} metres away in a straight line.`)
     if (s.crossingM !== null && s.crossingM <= 300) out.push(`A road crossing is mapped ${s.crossingM} metres from ${n}.`)
+    for (const x of f.facts) if (x.kind === 'report' && x.stationId === s.station.id) out.push(`Riders reported ${x.report.replace('_', ' ')} at ${n} ${x.count} times in the last 30 days. This is not verified.`)
   }
   out.push('Opsis does not know whether any footbridge has a ramp.')
   return out.join('\n')

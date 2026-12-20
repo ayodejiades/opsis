@@ -3,7 +3,7 @@ import { Hono, type Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { ask, transcribe, type AiEnv } from './ai'
 import { hashPassword, isCommonPassword, newSalt, newToken, sha256, timingSafeEqual, fromHex, toHex } from './crypto'
-import { computeFacts } from '../shared/facts'
+import { computeFacts, type ReportCounts } from '../shared/facts'
 import { station, stations } from '../shared/transit'
 import { DEFAULT_SETTINGS, LANGS, NEEDS, REPORT_KINDS, type Lang, type Need, type ReportKind, type Settings } from '../shared/types'
 
@@ -177,6 +177,16 @@ app.delete('/api/account', async (c) => {
   return c.json({ ok: true })
 })
 
+let reportCache: { at: number; counts: ReportCounts } | null = null
+async function loadReports(c: C): Promise<ReportCounts> {
+  if (reportCache && Date.now() - reportCache.at < 30_000) return reportCache.counts
+  const { results } = await c.env.DB.prepare('SELECT station, kind, COUNT(*) AS n FROM reports WHERE created > ? GROUP BY station, kind').bind(now() - 30 * DAY).all<{ station: string; kind: ReportKind; n: number }>()
+  const counts: ReportCounts = {}
+  for (const r of results) (counts[r.station] ??= {})[r.kind] = r.n
+  reportCache = { at: Date.now(), counts }
+  return counts
+}
+
 app.post('/api/ask', async (c) => {
   const id = c.get('userId')
   if (await limited(c, id ? `ask-user:${id}` : `ask-ip:${ip(c)}`, id ? 30 : 20, 600)) return bad(c, 'You have asked a lot of questions. Wait a few minutes and try again.', 429)
@@ -191,6 +201,7 @@ app.post('/api/ask', async (c) => {
     text,
     lang: s.lang,
     need: s.need,
+    reports: await loadReports(c),
     pick: { origin: typeof pick.origin === 'string' && station(pick.origin) ? pick.origin : undefined, destination: typeof pick.destination === 'string' && station(pick.destination) ? pick.destination : undefined },
   })
   if (out.rejected) console.log(JSON.stringify({ event: 'reply_rejected', count: out.rejected }))
