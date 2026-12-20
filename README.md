@@ -2,7 +2,7 @@
 
 Opsis is a trip assistant for Lagos BRT riders. You ask it in English, Nigerian Pidgin or Yorùbá, by typing or by voice. It tells you the listed fare, what that fare costs against the minimum wage, and whether each end of your trip has a mapped footbridge or road crossing. It is built first for disabled riders: wheelchair users, blind and low-vision riders, deaf and hard-of-hearing riders, and people who cannot read well.
 
-Opsis is Greek for "sight". Its one rule is that it never invents a fact. Every number in an answer comes from the fare list or the map, and when the data has a gap, Opsis says so in the rider's language.
+Opsis is Greek for "sight". It starts with the Ikorodu BRT line and is meant for every way of getting around Lagos. Its one rule is that it never invents a fact. Every number in an answer comes from the fare list or the map, and when the data has a gap, Opsis says so in the rider's language.
 
 - Live app: https://opsis.ayodejiadesegun20.workers.dev
 - Built for Zura Hack: Beta Edition (Social impact track, also fits AI and agents)

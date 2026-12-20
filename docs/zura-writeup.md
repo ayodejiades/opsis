@@ -1,18 +1,20 @@
-# Opsis: a trip assistant for Lagos BRT riders that says when it does not know
+# Opsis: getting around Lagos, built first for disabled riders
 
 Track: Social impact (also AI and agents). Live: https://opsis.ayodejiadesegun20.workers.dev. Code: https://github.com/ayodejiades/opsis
 
 ## The problem
-Wheelchair users in Lagos describe ramps they cannot use ([FIJ](https://fij.ng/article/freedom-on-wheels-how-lagos-stands-between-wheelchair-users-and-accessibility)). Many footbridges are blocked or unused, so people cross highways at road level ([Punch](https://punchng.com/deadly-crossings-how-declining-footbridge-use-turns-highways-into-killing-fields)). Before a trip, a rider cannot learn whether either end has a safe way across. Fares weigh too: since 2 March 2026 Ikorodu to TBS costs ₦960 ([LAMATA list via Punch](https://punchng.com/full-list-lagos-releases-new-brt-fares-after-13-increase)), 60 percent of the ₦70,000 minimum wage for a daily return trip over a month.
+Wheelchair users in Lagos describe ramps they cannot use ([FIJ](https://fij.ng/article/freedom-on-wheels-how-lagos-stands-between-wheelchair-users-and-accessibility)). Many footbridges are blocked or unused, so people cross highways at road level ([Punch](https://punchng.com/deadly-crossings-how-declining-footbridge-use-turns-highways-into-killing-fields)). Before a trip, a rider cannot learn whether either end has a safe way across. Fares weigh too: Ikorodu to TBS costs ₦960 since 2 March 2026 ([LAMATA list via Punch](https://punchng.com/full-list-lagos-releases-new-brt-fares-after-13-increase)).
 
 ## What Opsis does
-Ask in English, Pidgin or Yorùbá, by typing or voice: "I use a wheelchair. Ikorodu to Maryland". Opsis gives the distance to the nearest mapped footbridge and crossing at each end, what riders reported about ramps and lifts, then the listed fare. Answers are read aloud and shown as text. Signed-in riders save trips and report problems. Each station has a public board of 30-day reports, marked not verified.
+Trip planners such as Lara.ng give routes and fares, in English. Opsis adds what they do not: whether you can get through, in your language. It starts with the Ikorodu BRT line and is meant for every way of getting around Lagos.
+
+Ask by typing or voice, in English, Pidgin or Yorùbá: "I use a wheelchair. Ikorodu to Maryland". Opsis gives the distance to the nearest mapped footbridge and crossing at each end, what riders reported about ramps and lifts, then the listed fare. Answers are read aloud and shown as text. Signed-in riders save trips and report problems. Each station has a public board of 30-day reports, marked not verified.
 
 ## How it avoids guessing
 Code finds the stations and builds the facts. A model may only phrase them, and code rejects the reply if a number is not in the facts, a fact is missing, or an unmapped station is not named. Then a hand-written answer is shown. Yorùbá always uses hand-written text, because the models invented Yorùbá words in our test (`evidence/model-check.md`). Ojota has a published fare but no mapped stop, so Opsis says it does not know. An unknown station name becomes a question. Danger messages start with 112 and 767.
 
 ## Who it is for first
-Wheelchair users, blind and low-vision riders, deaf and hard-of-hearing riders, and people who find reading hard: voice in and out, text sizes, high contrast, offline answers.
+Wheelchair users, blind, deaf and hard-of-hearing riders, and people who find reading hard. What helps them (voice, plain language, honest gaps) helps everyone.
 
 ## Next
 Test with a disability organisation, add an SMS line, cover more corridors. Ramp and lift data will come from rider reports.

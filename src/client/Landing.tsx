@@ -66,8 +66,8 @@ export function Landing() {
         <section className="on-night hero">
           <div className="wrap grid">
             <div>
-              <h1>Know where you can get through before you leave.</h1>
-              <p className="lede">Opsis helps riders with disabilities plan Lagos BRT trips. Ask by voice or text, in English, Pidgin or Yorùbá.</p>
+              <h1>Getting around Lagos should work for disabled riders too.</h1>
+              <p className="lede">Opsis tells you where you can get through, from real data. It says so when it has none. Voice and text, in English, Pidgin and Yorùbá.</p>
               <div className="cta">
                 <Link to="/app" className="btn btn-lamp">Ask Opsis</Link>
                 <button type="button" className="btn btn-quiet" onClick={() => void demo()}>Try the demo</button>
@@ -84,36 +84,32 @@ export function Landing() {
                 <div className="bubble bot" lang={lang === 'pcm' ? 'en' : lang}>
                   {a.text.split('\n').slice(0, 2).map((line, k) => <p key={k}>{line}</p>)}
                 </div>
-                <Chips chips={a.chips.slice(0, 4)} />
+                <Chips chips={a.chips.slice(0, 3)} />
               </div>
             </div>
           </div>
         </section>
 
         <section className="section">
-          <div className="wrap two">
-            <div>
-              <h2>When Opsis does not know, it says so.</h2>
-              <p className="lede2">Footbridge and crossing distances come from the map. Ramps and lifts come from rider reports. Nothing is guessed.</p>
-            </div>
-            <div className="card stack" aria-label="Example of a gap">
-              <div className="bubble bot" lang="en">
-                <p>Ojota has no mapped stop in Opsis's data, so Opsis cannot tell you how to cross the road there.</p>
-              </div>
-              <p><span className="tag-unknown">Not mapped</span></p>
+          <div className="wrap">
+            <h2>Trip planners tell you the bus. Opsis tells you if you can use it.</h2>
+            <div className="cards">
+              <div className="card"><h3>Other planners</h3><ul className="plain"><li>Route and fare</li><li>English</li><li>A guess when data is missing</li></ul></div>
+              <div className="card strong"><h3>Opsis</h3><ul className="plain"><li>Crossings, ramps and lifts, from the map and from riders</li><li>Voice in and out, in Pidgin and Yorùbá</li><li>"I do not know" when it does not</li></ul></div>
             </div>
           </div>
         </section>
 
         <section className="section" style={{ background: 'var(--sunk)' }}>
-          <div className="wrap">
-            <h2>Built for riders who are left out.</h2>
-            <ul className="cards">
-              <li className="card"><h3>Wheelchair users</h3><p>Crossings first. Clear about ramps it does not know.</p></li>
-              <li className="card"><h3>Blind and low-vision riders</h3><p>Short answers, read aloud.</p></li>
-              <li className="card"><h3>Deaf and hard-of-hearing riders</h3><p>Everything on screen, to show the conductor.</p></li>
-              <li className="card"><h3>Riders who find reading hard</h3><p>Very short sentences, voice in and out.</p></li>
-            </ul>
+          <div className="wrap two">
+            <div>
+              <h2>Built first for riders who are left out. Useful to everyone.</h2>
+              <p className="lede2">Wheelchair users, blind and deaf riders, and people who find reading hard.</p>
+            </div>
+            <div className="card stack" aria-label="Example of a gap">
+              <div className="bubble bot" lang="en"><p>Ojota has no mapped stop in Opsis's data, so Opsis cannot tell you how to cross the road there.</p></div>
+              <p><span className="tag-unknown">Not mapped</span></p>
+            </div>
           </div>
         </section>
 
@@ -121,7 +117,7 @@ export function Landing() {
           <div className="wrap two">
             <div>
               <h2>Riders map the problems.</h2>
-              <p className="lede2">Report a missing ramp or a broken lift. Each station has a public board.</p>
+              <p className="lede2">Report a blocked ramp. Every station has a public board.</p>
             </div>
             <div><Link to="/stations/maryland" className="btn btn-quiet">See a station board</Link></div>
           </div>

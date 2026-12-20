@@ -183,3 +183,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .prose h2 { font-size: 1.3rem; }
 .prose li { margin-top: 6px; list-style: disc; margin-left: 20px; }
 .lede2 { font-size: 1.15rem; margin-top: 14px; max-width: 30em; }
+.plain li { margin-top: 8px; }
+.card.strong { border: 3px solid var(--primary); }

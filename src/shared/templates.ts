@@ -50,7 +50,7 @@ const en: Strings = {
   same: 'Your start and end are the same station.',
   help: 'Tell me two stations on the Ikorodu to Lagos Island line, for example Ikorodu to Maryland. I will tell you what is known about crossing the road at each end, and the listed fare.',
   refuse: 'Opsis cannot change a fare or its rules. Fares come from the LAMATA list. Tell me two stations and I will give you the listed fare.',
-  out: 'Opsis only answers questions about BRT fares and road crossings on the Ikorodu line. Tell me two stations and I will help.',
+  out: 'Opsis knows the Ikorodu BRT line so far. More routes and ways of travelling are coming. Tell me two stations on that line and I will help.',
   hello: 'Hello. Tell me where you are going, for example Ikorodu to Maryland.',
   stationOnly: (s) => `Where are you going from ${s}?`,
 }
@@ -77,7 +77,7 @@ const pcm: Strings = {
   same: 'Where you start and where you stop na the same station.',
   help: 'Tell me two stations for Ikorodu to Lagos Island line, like Ikorodu to Maryland. I go give you the fare wey dem list and wetin we know about how to cross road for both ends.',
   refuse: 'I no fit change fare or my rules. Fare dey come from LAMATA list. Tell me two stations make I give you the fare wey dem list.',
-  out: 'I only dey answer question about BRT fare and how to cross road for Ikorodu line. Tell me two stations make I help you.',
+  out: 'I sabi Ikorodu BRT line for now. More routes and ways to travel dey come. Tell me two stations for that line make I help you.',
   hello: 'How far. Tell me where you dey go, like Ikorodu to Maryland.',
   stationOnly: (s) => `Where you dey go from ${s}?`,
 }
@@ -104,7 +104,7 @@ const yo: Strings = {
   same: 'Ibùdókọ̀ kan náà ni ibi tí o bẹ̀rẹ̀ àti ibi tí o ń lọ.',
   help: 'Sọ ibùdókọ̀ méjì fún mi lórí ọ̀nà Ikorodu sí Lagos Island, bíi Ikorodu sí Maryland. N óò fún ọ ní owó ọkọ̀ tí a kọ sílẹ̀ àti ohun tí a mọ̀ nípa kíkọjá òpópónà ní ìpẹ̀kun méjèèjì.',
   refuse: 'Opsis kò lè yí owó ọkọ̀ padà tàbí òfin rẹ̀. Owó ọkọ̀ wá láti inú àkójọ LAMATA. Sọ ibùdókọ̀ méjì fún mi, n óò sì fún ọ ní owó tí a kọ sílẹ̀.',
-  out: 'Opsis ń dáhùn ìbéèrè nípa owó ọkọ̀ BRT àti kíkọjá òpópónà lórí ọ̀nà Ikorodu nìkan. Sọ ibùdókọ̀ méjì fún mi.',
+  out: 'Opsis mọ ọ̀nà BRT Ikorodu fún ìsinsìnyí. Àwọn ọ̀nà àti ọkọ̀ mìíràn ń bọ̀. Sọ ibùdókọ̀ méjì lórí ọ̀nà náà fún mi.',
   hello: 'Ẹ n lẹ́. Sọ ibi tí o ń lọ fún mi, bíi Ikorodu sí Maryland.',
   stationOnly: (s) => `Níbo ni o ń lọ láti ${s}?`,
 }
