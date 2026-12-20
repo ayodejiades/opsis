@@ -148,3 +148,26 @@ describe('rider reports', () => {
     for (const lang of ['en', 'pcm', 'yo'] as const) expect(verifyNumbers(renderTrip(lang, 'wheelchair', f), allowedNumbers(f)).ok).toBe(true)
   })
 })
+
+describe('other ways of travelling and press facts', () => {
+  it('answers about the ferry from sourced text and says what is not known', () => {
+    const a = answerWithTemplates({ text: 'Can I use the ferry in a wheelchair?', lang: 'en', need: 'wheelchair' })
+    expect(a.text).toContain('no published information')
+    expect(a.text).toContain('no stop-by-stop data')
+    expect(a.chips.every((c) => c.source.length > 0)).toBe(true)
+  })
+  it('knows rail, danfo, keke and the free-travel right', () => {
+    expect(answerWithTemplates({ text: 'Is the Blue Line accessible?', lang: 'en', need: 'none' }).text).toContain('Blue Line')
+    expect(answerWithTemplates({ text: 'danfo ramp', lang: 'en', need: 'none' }).text).toContain('Danfo')
+    expect(answerWithTemplates({ text: 'keke for blind rider', lang: 'en', need: 'none' }).text).toContain('Keke')
+    expect(answerWithTemplates({ text: 'Do disabled riders pay for the BRT?', lang: 'en', need: 'none' }).text).toContain('free bus travel')
+  })
+  it('a station question is not mistaken for a mode question', () => {
+    expect(answerWithTemplates({ text: 'Ikorodu to Maryland bus', lang: 'en', need: 'none' }).text).toContain('Maryland')
+  })
+  it('shows the news report about Ojota as reported, not checked', () => {
+    const a = answerWithTemplates({ text: 'Ojota to Maryland', lang: 'en', need: 'wheelchair' })
+    expect(a.text).toContain('A news report says')
+    expect(a.chips.some((c) => c.source.includes('Not checked'))).toBe(true)
+  })
+})

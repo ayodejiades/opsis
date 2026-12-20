@@ -4,6 +4,10 @@ import type { Chip, ReportKind } from './types'
 /** Rider reports in the last 30 days, by station and kind. Reported by riders, not verified. */
 export type ReportCounts = Record<string, Partial<Record<ReportKind, number>>>
 export const ACCESS_REPORTS = ['no_ramp', 'broken_lift', 'unsafe_crossing'] as const
+export const SRC_PRESS_OJOTA = 'Infrastructure News, 29 May 2018. Not checked by Opsis'
+
+/** News reports about ramps at a station. Shown as reported, with the source, never as a fact Opsis has checked. */
+export const PRESS_STATIONS = ['ojota'] as const
 export const SRC_REPORTS = 'Rider reports, last 30 days, not verified'
 
 export const SRC_FARE = 'LAMATA fare list, 2 Mar 2026'
@@ -15,6 +19,7 @@ export type Fact =
   | { id: string; kind: 'wageShare'; percent: number; naira: number }
   | { id: string; kind: 'footbridge'; stationId: string; metres: number; access: Access }
   | { id: string; kind: 'crossing'; stationId: string; metres: number }
+  | { id: string; kind: 'press'; stationId: string }
   | { id: string; kind: 'report'; stationId: string; report: (typeof ACCESS_REPORTS)[number]; count: number }
 
 export type Unknown =
@@ -48,6 +53,7 @@ export function computeFacts(fromId: string, toId: string | null, reports: Repor
     if (s.footbridgeM === null) unknowns.push({ id: `unknown.noMap.${s.id}`, kind: 'noMap', stationId: s.id })
     else facts.push({ id: `fact.footbridge.${s.id}`, kind: 'footbridge', stationId: s.id, metres: s.footbridgeM, access: access(s) })
     if (s.crossingM !== null && s.crossingM <= FAR_METRES) facts.push({ id: `fact.crossing.${s.id}`, kind: 'crossing', stationId: s.id, metres: s.crossingM })
+    if ((PRESS_STATIONS as readonly string[]).includes(s.id)) facts.push({ id: `fact.press.${s.id}`, kind: 'press', stationId: s.id })
     for (const r of ACCESS_REPORTS) {
       const count = reports[s.id]?.[r] ?? 0
       if (count > 0) facts.push({ id: `fact.report.${s.id}.${r}`, kind: 'report', stationId: s.id, report: r, count })
@@ -75,6 +81,7 @@ export function allowedNumbers(t: TripFacts): Set<number> {
     if (f.kind === 'fare') out.add(f.naira)
     else if (f.kind === 'wageShare') out.add(f.percent)
     else if (f.kind === 'report') out.add(f.count)
+    else if (f.kind === 'press') continue
     else out.add(f.metres)
   }
   for (const s of [t.from, t.to]) {
@@ -89,6 +96,7 @@ export function chipsFor(t: TripFacts): Chip[] {
   const money: Chip[] = []
   for (const f of t.facts) {
     if (f.kind === 'footbridge') access.push({ id: f.id, label: `${station(f.stationId)?.name}: footbridge ${f.metres} m`, source: SRC_MAP })
+    if (f.kind === 'press') access.push({ id: f.id, label: `${station(f.stationId)?.name}: ramps reported in the news`, source: SRC_PRESS_OJOTA })
     if (f.kind === 'report') access.push({ id: f.id, label: `${station(f.stationId)?.name}: ${f.report.replace('_', ' ')} reported ${f.count}x`, source: SRC_REPORTS })
     if (f.kind === 'crossing') access.push({ id: f.id, label: `${station(f.stationId)?.name}: crossing ${f.metres} m`, source: SRC_MAP })
   }

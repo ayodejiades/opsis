@@ -10,6 +10,7 @@ type Strings = {
   noMap: (s: string) => string
   crossing: (s: string, m: number) => string
   noRamp: string
+  press: (s: string) => string
   report: (s: string, kind: 'no_ramp' | 'broken_lift' | 'unsafe_crossing', n: number) => string
   straight: string
   wheelchair: string
@@ -37,6 +38,7 @@ const en: Strings = {
   noMap: (s) => `${s} has no mapped stop in Opsis's data, so Opsis cannot tell you how to cross the road there.`,
   crossing: (s, m) => `A road crossing is mapped about ${m} metres from ${s}.`,
   noRamp: 'Opsis does not know if any footbridge here has a ramp.',
+  press: (s) => `A news report says the newer footbridge at ${s} has ramps. Opsis has not checked this.`,
   report: (s, k, n) => `Riders reported ${({ no_ramp: 'a missing or blocked ramp', broken_lift: 'a broken lift', unsafe_crossing: 'an unsafe crossing' })[k]} at ${s} ${n} ${n === 1 ? 'time' : 'times'} in the last 30 days. This is not verified.`,
   straight: 'Distances are in a straight line, not along a walking route.',
   wheelchair: 'Ask the conductor for boarding help before the bus arrives.',
@@ -64,6 +66,7 @@ const pcm: Strings = {
   noMap: (s) => `${s} no get mapped stop for my data, so I no fit tell you how to cross road there.`,
   crossing: (s, m) => `Dem map one place to cross road about ${m} metres from ${s}.`,
   noRamp: 'I no know if any footbridge here get ramp.',
+  press: (s) => `News report talk say the newer footbridge for ${s} get ramps. I never check am.`,
   report: (s, k, n) => `Riders talk say ${({ no_ramp: 'ramp no dey or dem block am', broken_lift: 'lift spoil', unsafe_crossing: 'the crossing no safe' })[k]} for ${s}, ${n} ${n === 1 ? 'time' : 'times'} for the last 30 days. Dem never confirm am.`,
   straight: 'The distance na straight line, no be the road wey you go waka.',
   wheelchair: 'Tell the conductor make e help you enter bus before bus reach.',
@@ -91,6 +94,7 @@ const yo: Strings = {
   noMap: (s) => `Kò sí ibùdókọ̀ ${s} nínú dátà mi, nítorí náà mi ò lè sọ bí a ṣe ń kọjá òpópónà níbẹ̀.`,
   crossing: (s, m) => `Ibi ìkọjá òpópónà kan wà tó tó ${m} mítà sí ${s} lórí àwòrán.`,
   noRamp: 'Mi ò mọ̀ bóyá afárá ẹlẹ́sẹ̀ kankan níbí ní ojú ọ̀nà tó rọ̀.',
+  press: (s) => `Ìròyìn kan sọ pé afárá ẹlẹ́sẹ̀ tuntun ní ${s} ní ojú ọ̀nà tó rọ̀. Opsis kò tíì ṣàyẹ̀wò rẹ̀.`,
   report: (s, k, n) => `Àwọn arìnrìn-àjò ròyìn pé ${({ no_ramp: 'ojú ọ̀nà tó rọ̀ kò sí tàbí wọ́n dí i', broken_lift: 'ẹ̀rọ àgbéga bàjẹ́', unsafe_crossing: 'ibi ìkọjá kò léwu kí a kọjá' })[k]} ní ${s}, ìgbà ${n} nínú ọgbọ̀n ọjọ́ tó kọjá. A kò tíì jẹ́rìí rẹ̀.`,
   straight: 'Ìjìnnà náà jẹ́ ní ìlà títọ́, kì í ṣe ọ̀nà tí wàá rìn.',
   wheelchair: 'Bẹ́ alájọgbé ọkọ̀ pé kó ràn ọ́ lọ́wọ́ láti wọkọ̀ kí ọkọ̀ tó dé.',
@@ -120,7 +124,7 @@ function crossingLines(t: Strings, s: StationFacts): string[] {
 }
 
 function reportLines(t: Strings, s: StationFacts, f: TripFacts): string[] {
-  return f.facts.flatMap((x) => (x.kind === 'report' && x.stationId === s.station.id ? [t.report(s.station.name, x.report, x.count)] : []))
+  return f.facts.flatMap((x) => (x.kind === 'press' && x.stationId === s.station.id ? [t.press(s.station.name)] : x.kind === 'report' && x.stationId === s.station.id ? [t.report(s.station.name, x.report, x.count)] : []))
 }
 
 /** The deterministic answer. Used when no model is available, when the model is slow, or when its reply fails verification. */

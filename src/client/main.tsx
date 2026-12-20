@@ -10,7 +10,7 @@ import { Provider, useApp } from './store'
 import { Icon, Link, Wordmark } from './ui'
 
 const TITLES: Record<Route['name'], string> = {
-  home: 'Opsis: see your Lagos BRT trip before you take it',
+  home: 'Opsis: know where you can get through in Lagos',
   signin: 'Sign in - Opsis',
   signup: 'Create an account - Opsis',
   privacy: 'Privacy - Opsis',

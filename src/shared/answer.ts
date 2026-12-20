@@ -3,6 +3,8 @@ import { toOptions, type Resolution } from './resolve'
 import { STRINGS, renderTrip } from './templates'
 import { detectLang, detectNeed, isEmergency, parse } from './understand'
 import { station } from './transit'
+import { matchMode, modeAnswer } from './modes'
+import { findMentions } from './resolve'
 import type { Answer, Clarify, Lang, Need } from './types'
 
 export type AskInput = {
@@ -40,6 +42,12 @@ export function plan(input: AskInput): Plan {
   const parsed = parse(text)
   if (parsed.injection) return final(t.refuse)
 
+  const mode = matchMode(text)
+  if (mode && findMentions(text).length === 0) {
+    const m = modeAnswer(mode, lang)
+    return final(m.text, { chips: m.chips })
+  }
+
   let origin = parsed.origin
   let destination = parsed.destination
   if (input.pick?.origin) origin = { kind: 'ok', id: input.pick.origin }
@@ -70,7 +78,7 @@ function phrase(lang: Lang, need: Need, from: string, to: string, base: Answer, 
   if (!facts) return { kind: 'final', answer: { ...base, text: STRINGS[lang].help } }
   const template = renderTrip(lang, need, facts)
   const answer: Answer = { ...base, text: emergencyLine ? `${emergencyLine}\n${template}` : template, chips: chipsFor(facts), trip: { from, to } }
-  const required = facts.facts.flatMap((f) => (f.kind === 'fare' ? [f.naira] : f.kind === 'wageShare' ? (need === 'low_literacy' || need === 'blind_low_vision' ? [] : [f.percent]) : f.kind === 'report' ? [f.count] : [f.metres]))
+  const required = facts.facts.flatMap((f) => (f.kind === 'fare' ? [f.naira] : f.kind === 'wageShare' ? (need === 'low_literacy' || need === 'blind_low_vision' ? [] : [f.percent]) : f.kind === 'report' ? [f.count] : f.kind === 'press' ? [] : [f.metres]))
   const mustName = facts.unknowns.flatMap((u) => (u.kind === 'noMap' ? [station(u.stationId)?.name ?? ''] : []))
   return { kind: 'phrase', lang, need, facts, template, allowed: allowedNumbers(facts), required, mustName, emergencyLine, base: answer }
 }
