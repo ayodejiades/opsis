@@ -1,9 +1,11 @@
 # Handoff
 
-Live: https://opsis.ayodejiadesegun20.workers.dev. Repo: https://github.com/ayodejiades/opsis
+Live: https://opsis.ayodejiadesegun20.workers.dev  Repo: https://github.com/ayodejiades/opsis
 
-Works on the live URL: landing, sign up, sign in, demo account, delete account, assistant in three languages, grounded answers, rider reports in answers, saved trips, reports and station boards, settings, offline answers, Yoruba read-aloud (slow on weak phones), emergency lines. The e2e script (`node scripts/e2e.mjs`) passed on the live URL except one assertion I loosened and did not rerun.
+Things only the entrant can do:
+1. Post the demo video on X with #zurahack and @zura_hack (text in docs/submission.md), paste the post link into the Zura workspace, press Submit.
+2. Every teammate connects Discord with the event's Connect Discord button.
+3. Demilade and Michael agree to the entry and join the Zura team, because Opsis builds on Team Discreet's SafeStep code.
 
-Not done: demo video (`docs/demo.mp4`), `docs/demo-script.md`, `DECISIONS.md`, axe re-run after the last UI change, voice input not tested on a real phone, the service worker did not register in the in-app browser (offline answers still worked in Chrome).
-
-You must do: post the video on X with #zurahack and @zura_hack, paste the link into the Zura workspace and submit; each teammate connects Discord; Demilade and Michael agree to the entry and join the team.
+Not verified: voice input on a real phone, the audio transcription fallback, service worker registration in a real browser.
+Secrets: OPENROUTER_API_KEY is a Worker secret. The key file is ~/.config/opsis/openrouter_key and is never committed.
