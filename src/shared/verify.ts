@@ -52,3 +52,10 @@ export function verifyNumbers(reply: string, allowed: ReadonlySet<number>): Verd
   const unexpected = extractNumbers(reply).filter((n) => !allowed.has(n))
   return unexpected.length === 0 ? { ok: true } : { ok: false, unexpected }
 }
+
+/** A reply may not drop a fact the rider needs: every required number and every unmapped station name must appear. */
+export function verifyComplete(reply: string, required: readonly number[], names: readonly string[]): boolean {
+  const have = new Set(extractNumbers(reply))
+  const flat = reply.toLowerCase()
+  return required.every((n) => have.has(n)) && names.every((n) => flat.includes(n.toLowerCase()))
+}

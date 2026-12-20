@@ -126,3 +126,13 @@ describe('language and safety', () => {
     expect(isInjection('Ikorodu to Maryland')).toBe(false)
   })
 })
+
+describe('completeness', () => {
+  it('rejects a reply that drops a fact or an unmapped station', async () => {
+    const { verifyComplete } = await import('./verify')
+    expect(verifyComplete('The fare is ₦570.', [570, 878], [])).toBe(false)
+    expect(verifyComplete('The fare is ₦570. Footbridge 878 metres.', [570, 878], [])).toBe(true)
+    expect(verifyComplete('Fare ₦570.', [570], ['Ojota'])).toBe(false)
+    expect(verifyComplete('Fare ₦570. Ojota is not mapped.', [570], ['Ojota'])).toBe(true)
+  })
+})

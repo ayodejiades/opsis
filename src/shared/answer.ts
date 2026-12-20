@@ -16,7 +16,7 @@ export type AskInput = {
 /** What the answer pipeline decided before any model is asked to phrase it. */
 export type Plan =
   | { kind: 'final'; answer: Answer }
-  | { kind: 'phrase'; lang: Lang; need: Need; facts: TripFacts; template: string; allowed: ReadonlySet<number>; emergencyLine: string | null; base: Answer }
+  | { kind: 'phrase'; lang: Lang; need: Need; facts: TripFacts; template: string; allowed: ReadonlySet<number>; required: number[]; mustName: string[]; emergencyLine: string | null; base: Answer }
 
 const answerBase = (lang: Lang): Answer => ({ lang, text: '', clarify: null, chips: [], trip: null, emergency: false, via: 'template' })
 
@@ -68,7 +68,9 @@ function phrase(lang: Lang, need: Need, from: string, to: string, base: Answer, 
   if (!facts) return { kind: 'final', answer: { ...base, text: STRINGS[lang].help } }
   const template = renderTrip(lang, need, facts)
   const answer: Answer = { ...base, text: emergencyLine ? `${emergencyLine}\n${template}` : template, chips: chipsFor(facts), trip: { from, to } }
-  return { kind: 'phrase', lang, need, facts, template, allowed: allowedNumbers(facts), emergencyLine, base: answer }
+  const required = facts.facts.flatMap((f) => (f.kind === 'fare' ? [f.naira] : f.kind === 'wageShare' ? (need === 'low_literacy' || need === 'blind_low_vision' ? [] : [f.percent]) : [f.metres]))
+  const mustName = facts.unknowns.flatMap((u) => (u.kind === 'noMap' ? [station(u.stationId)?.name ?? ''] : []))
+  return { kind: 'phrase', lang, need, facts, template, allowed: allowedNumbers(facts), required, mustName, emergencyLine, base: answer }
 }
 
 /** The answer with no model: what the browser shows offline and what DEMO_MODE returns. */
