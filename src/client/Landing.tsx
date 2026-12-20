@@ -8,7 +8,7 @@ import { useApp } from './store'
 
 const EXAMPLES: Record<Lang, string> = {
   en: 'I use a wheelchair. Ikorodu to Maryland',
-  pcm: 'I dey use wheelchair. Mile 12 to Ojota',
+  pcm: 'I dey use wheelchair. Ikorodu to Ketu',
   yo: 'Ṣé mo lè kọjá òpópónà ní Maryland?',
 }
 

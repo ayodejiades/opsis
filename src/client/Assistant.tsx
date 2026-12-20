@@ -9,7 +9,7 @@ import { LANG_NAMES, LANGS, type Answer, type Lang } from '../shared/types'
 
 const STARTERS: { text: string; lang: Lang }[] = [
   { text: 'I use a wheelchair. Ikorodu to Maryland', lang: 'en' },
-  { text: 'I dey use wheelchair. Mile 12 to Ojota', lang: 'pcm' },
+  { text: 'I dey use wheelchair. Ikorodu to Ketu', lang: 'pcm' },
   { text: 'Ṣé mo lè kọjá òpópónà ní Maryland?', lang: 'yo' },
 ]
 
@@ -246,7 +246,7 @@ export function Assistant() {
                 </button>
                 <div style={{ flex: 1 }}>
                   <label htmlFor="q" className="sr">Your question</label>
-                  <input id="q" className="input" value={draft} maxLength={500} placeholder="Mile 12 to Ojota" onChange={(e) => setDraft(e.target.value)} autoComplete="off" />
+                  <input id="q" className="input" value={draft} maxLength={500} placeholder="Ikorodu to Ketu" onChange={(e) => setDraft(e.target.value)} autoComplete="off" />
                 </div>
                 <button className="btn btn-primary" type="submit" disabled={!draft.trim() || turn.tag === 'thinking'}>Ask</button>
               </div>
