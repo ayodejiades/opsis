@@ -1,12 +1,12 @@
 # Opsis: getting around Lagos, built first for disabled riders
 
-Track: Social impact (also AI and agents). Live: https://opsis.ayodejiadesegun20.workers.dev. Code: https://github.com/ayodejiades/opsis
+Track: Social impact (also AI and agents). Live: https://opsis.opsis-app.workers.dev. Code: https://github.com/ayodejiades/opsis
 
 ## The problem
 Wheelchair users in Lagos describe ramps they cannot use ([FIJ](https://fij.ng/article/freedom-on-wheels-how-lagos-stands-between-wheelchair-users-and-accessibility)). Many footbridges are blocked or unused, so people cross highways at road level ([Punch](https://punchng.com/deadly-crossings-how-declining-footbridge-use-turns-highways-into-killing-fields)). Before a trip, a rider cannot learn whether either end has a safe way across. Fares weigh too: Ikorodu to TBS costs ₦960 since 2 March 2026 ([LAMATA list via Punch](https://punchng.com/full-list-lagos-releases-new-brt-fares-after-13-increase)).
 
 ## What Opsis does
-Trip planners such as Lara.ng give routes and fares, in English. Opsis adds what they do not: whether you can get through, in your language. It starts with the Ikorodu BRT line and is meant for every way of getting around Lagos.
+Trip planners such as Lara.ng give routes and fares, in English. Opsis adds what they do not: whether you can get through, in your language. It starts with the Ikorodu BRT line.
 
 Ask by typing or voice, in English, Pidgin or Yorùbá: "I use a wheelchair. Ikorodu to Maryland". Opsis gives the distance to the nearest mapped footbridge and crossing at each end, what riders reported about ramps and lifts, then the listed fare. Answers are read aloud and shown as text. Riders can report problems; each station has a public board, marked not verified.
 

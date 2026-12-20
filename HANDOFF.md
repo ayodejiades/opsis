@@ -1,6 +1,6 @@
 # Handoff
 
-Live: https://opsis.ayodejiadesegun20.workers.dev  Repo: https://github.com/ayodejiades/opsis
+Live: https://opsis.opsis-app.workers.dev  Repo: https://github.com/ayodejiades/opsis
 
 Things only the entrant can do:
 1. Post the demo video on X with #zurahack and @zura_hack (text in docs/submission.md), paste the post link into the Zura workspace, press Submit.

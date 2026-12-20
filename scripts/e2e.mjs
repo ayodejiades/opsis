@@ -1,6 +1,6 @@
 // Live checks: sign up, sign out, sign in, demo account, delete account, offline answers, and Fast 3G load time.
 import { chromium } from 'playwright-core'
-const base = process.argv[2] ?? 'https://opsis.ayodejiadesegun20.workers.dev'
+const base = process.argv[2] ?? 'https://opsis.opsis-app.workers.dev'
 const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' })
 const ctx = await b.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'allow' })
 const p = await ctx.newPage()
