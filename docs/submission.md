@@ -28,7 +28,7 @@ Ayodeji Adesegun, Demilade Ayeku, Michael Omijie
 OpenStreetMap, LAMATA fare list, OpenRouter, Xenova/mms-tts-yor, Cloudflare Workers and D1. We used AI tools to help build this.
 
 ## X post
-Post the demo video with it.
+Posted: https://x.com/AdesAyodeji/status/2134766503803383841
 
 Opsis helps disabled people get around Lagos. Ask by voice or text in English, Pidgin or Yorùbá where you can cross, what riders report about ramps and lifts, and what the trip costs. When it does not know, it says so. https://opsis.opsis-app.workers.dev #zurahack @zura_hack
 
